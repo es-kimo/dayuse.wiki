@@ -21,3 +21,8 @@ DayUse 서비스를 설계하고 구현하며 얻은 아키텍처 의사결정, 
 ### 4. 비관적 락(Pessimistic Lock)을 통한 정산 동시성 제어
 - 모임장의 중복 클릭, 네트워크 지연에 따른 재시도 등으로 발생할 수 있는 이중 승인/취소 방지.
 - `PESSIMISTIC_WRITE` 락을 활용하여 동일 정산 보고서에 대한 동시 트랜잭션을 직렬화 처리.
+
+### 5. 비용 제로 지향 프로덕션 인프라 아키텍처
+- Cloudflare Pages(프론트엔드) + Oracle Cloud Always Free ARM(백엔드/DB) + AWS S3 Presigned URL(사진 직업로드) 구조 채택.
+- 상세 구성 및 배포 파이프라인은 [🏗️ 프로덕션 인프라 아키텍처](Production-Infrastructure) 문서를 참고합니다.
+
